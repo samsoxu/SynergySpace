@@ -4,7 +4,7 @@
 
 Transform your private notes into an explorable knowledge graph. Take notes with backlinks (Obsidian-style), then publish with one click — letting your audience surf through your interconnected thinking.
 
-[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -103,6 +103,8 @@ open https://localhost:5001
 | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | [System Design (Notion)](https://www.notion.so/SynergySpace-Blog-Notes-System-Design-2c5dc89832ec819b988cd6edb9209325) | Complete product vision, feature matrix, architecture evolution |
 | [V1 Checklist](docs/V1-CHECKLIST.md)                                                                                   | Week-by-week implementation plan for V1                         |
+| [V1 Architecture Diagrams](docs/diagrams/v1-architecture.md)                                                           | Visual diagrams of V1 monolith structure (6 styles)             |
+| [V1 Runbook](docs/runbooks/v1-mainapp.md)                                                                              | Operations guide: running, debugging, troubleshooting           |
 | [Local Setup Guide](docs/setup/local-development.md)                                                                   | Get from zero to running locally in 15 min                      |
 | [Testing Standards](docs/TESTING.md)                                                                                   | Test pyramid, naming conventions, examples                      |
 | [ADR-001](docs/adrs/ADR-001-monolith-first.md)                                                                         | Why we start with a monolith                                    |
@@ -134,18 +136,20 @@ dotnet test tests/SynergySpace.UnitTests
 
 ## 🛠️ Tech Stack
 
-### Backend
+### Backend (V1)
 
-- **Framework:** ASP.NET Core 8.0 (MVC)
-- **ORM:** Entity Framework Core
-- **Database:** SQLite (file-based, zero config)
-- **Authentication:** ASP.NET Identity
+- **Framework:** ASP.NET Core 9.0 (MVC)
+- **ORM:** Entity Framework Core 9.0
+- **Database:** SQLite 3 (file-based, zero config)
+- **Authentication:** ASP.NET Identity 9.0
+- **Logging:** Microsoft.Extensions.Logging
 
-### Frontend
+### Frontend (V1)
 
-- **Views:** Razor Pages
+- **Views:** Razor Views (.cshtml)
 - **Styling:** Bootstrap 5
-- **JavaScript:** Vanilla JS + SimpleMDE (Markdown editor)
+- **JavaScript:** jQuery + Bootstrap.js
+- **Markdown Editor:** SimpleMDE (coming Week 3)
 
 ### Future (V2+)
 
@@ -160,7 +164,12 @@ dotnet test tests/SynergySpace.UnitTests
 
 This project is a **structured learning path** for distributed systems:
 
-### V1: Fundamentals (Weeks 1-4) ✅ Current
+### V1: Fundamentals (Weeks 1-4) 🟡 Current (Week 1/4 Complete)
+
+**Week 1 ✅ Done:** Project setup, ASP.NET Identity, user registration & login  
+**Week 2 🚧 Next:** Notes CRUD, Backlink detection  
+**Week 3:** Markdown rendering, Publishing  
+**Week 4:** Polish, Testing, Documentation
 
 Learn: MVC patterns, EF Core, authentication, graph data modeling
 
@@ -232,12 +241,12 @@ MIT License - see [LICENSE](LICENSE) file
 
 ## 📊 Project Status
 
-| Version          | Status         | Completion |
-| ---------------- | -------------- | ---------- |
-| **V1: Monolith** | 🟡 In Progress | Week 0/4   |
-| V2: Services     | 🔴 Not Started | -          |
-| V3: Events       | 🔴 Not Started | -          |
-| V4: Production   | 🔴 Not Started | -          |
+| Version          | Status         | Completion | Features                               |
+| ---------------- | -------------- | ---------- | -------------------------------------- |
+| **V1: Monolith** | 🟡 In Progress | Week 1/4   | ✅ Auth, 🚧 Notes CRUD, 🚧 Publishing  |
+| V2: Services     | 🔴 Not Started | -          | JWT, License Service, Microservices    |
+| V3: Events       | 🔴 Not Started | -          | RabbitMQ, Redis, Event-Driven          |
+| V4: Production   | 🔴 Not Started | -          | OpenTelemetry, Polly, Production-Ready |
 
 **Last Updated:** 2025-12-13
 

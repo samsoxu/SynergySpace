@@ -486,3 +486,6 @@ $RECYCLE.BIN/
 # Visual Studio Code Config Files
 .vscode/
 .vscode/settings.json
+
+# Project specific ignores
+MainApp/appsettings.Development.json

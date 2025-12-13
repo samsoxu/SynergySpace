@@ -19,44 +19,44 @@
 
 ### Database Setup ☐
 
-- [ ] Install EF Core NuGet packages:
+- [x] Install EF Core NuGet packages (`dotnet add package ...`):
   - `Microsoft.EntityFrameworkCore.Sqlite`
   - `Microsoft.EntityFrameworkCore.Tools`
   - `Microsoft.EntityFrameworkCore.Design`
-- [ ] Create `AppDbContext` class
-- [ ] Configure SQLite connection string in `appsettings.json`: `"Data Source=synergyspace.db"`
-- [ ] Create `appsettings.Development.json` (git-ignored, same connection string)
-- [ ] Test connection with initial migration (creates `.db` file automatically)
+- [x] Create `AppDbContext` class
+- [x] Configure SQLite connection string in `appsettings.json`: `"Data Source=synergyspace.db"`
+- [x] Create `appsettings.Development.json` (git-ignored, same connection string)
+- [x] Test connection with initial migration (creates `.db` file automatically)
 
 ### Authentication ☐
 
-- [ ] Install `Microsoft.AspNetCore.Identity.EntityFrameworkCore`
-- [ ] Extend `AppDbContext` to inherit from `IdentityDbContext<User>`
-- [ ] Create `User` model (extends `IdentityUser`)
-- [ ] Configure Identity in `Program.cs`
-- [ ] Create initial migration with Identity tables
-- [ ] Apply migration (`dotnet ef database update`)
+- [x] Install `Microsoft.AspNetCore.Identity.EntityFrameworkCore`
+- [x] Extend `AppDbContext` to inherit from `IdentityDbContext<User>`
+- [x] Create `User` model (extends `IdentityUser`)
+- [x] Configure Identity in `Program.cs`
+- [x] Create initial migration with Identity tables
+- [x] Apply migration (`dotnet ef database update`)
 
 ### Auth UI ☐
 
-- [ ] Create `AuthController`
-  - [ ] `GET /Auth/Register` - Show registration form
-  - [ ] `POST /Auth/Register` - Process registration
-  - [ ] `GET /Auth/Login` - Show login form
-  - [ ] `POST /Auth/Login` - Process login
-  - [ ] `POST /Auth/Logout` - Log out user
-- [ ] Create Razor views:
-  - [ ] `Views/Auth/Register.cshtml`
-  - [ ] `Views/Auth/Login.cshtml`
-- [ ] Add validation messages
-- [ ] Test: Register → Login → Access dashboard
+- [x] Create `AuthController`
+  - [x] `GET /Auth/Register` - Show registration form
+  - [x] `POST /Auth/Register` - Process registration
+  - [x] `GET /Auth/Login` - Show login form
+  - [x] `POST /Auth/Login` - Process login
+  - [x] `POST /Auth/Logout` - Log out user
+- [x] Create Razor views:
+  - [x] `Views/Auth/Register.cshtml`
+  - [x] `Views/Auth/Login.cshtml`
+- [x] Add validation messages
+- [x] Test: Register → Login → Access dashboard
 
 ### Documentation ☐
 
-- [ ] Write ADR-001: Monolith First (already exists!)
-- [ ] Create V1 architecture diagram
-- [ ] Write V1 runbook
-- [ ] Update main README
+- [x] Write ADR-001: Monolith First (already exists!)
+- [x] Create V1 architecture diagram
+- [x] Write V1 runbook
+- [x] Update main README
 
 **End of Week 1 Goal:** User can register, login, and see protected dashboard
 
